@@ -13,13 +13,19 @@
 <i>Projects, a timeline of my studies from 2022 to 2026, and my certificates.</i></p>
 
 <p align="center">
-  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
-  <a href="#-highlights"><b>✨ Highlights</b></a>
+  <a href="#quickstart"><b>Quickstart</b></a> |
+  <a href="#highlights"><b>Highlights</b></a>
 </p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## ✨ Highlights
+## Preview
+
+<p align="center"><img src="docs/assets/screenshot.png" alt="The live portfolio" width="90%"></p>
+
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
+
+## Highlights
 
 | Section | What is in it |
 |---|---|
@@ -29,9 +35,9 @@
 | **Preloader** | A shutter animation, shown once per session |
 | **Scrolling** | Smooth scrolling with Lenis |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 💻 Quickstart
+## Quickstart
 
 ```bash
 git clone https://github.com/patelhashilkumar/My-Portfolio.git
@@ -42,9 +48,9 @@ npm run dev
 
 `npm run build` makes the production version. `netlify.toml` and `vercel.json` are included for hosting.
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗂️ Repository
+## Repository
 
 ```text
 src/App.jsx        page layout and navigation
@@ -52,8 +58,8 @@ src/components/    hero · projects · journey · certificates · footer
 public/            images and icons
 ```
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📬 Contact
+## Contact
 
 Find my other work on [my GitHub profile](https://github.com/patelhashilkumar).

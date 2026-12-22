@@ -25,7 +25,7 @@ const letterVariants = {
 
 function AnimatedWord({ text, startIndex = 0, style = {} }) {
   return (
-    <span style={{ display: 'inline-block', whiteSpace: 'nowrap', ...style }}>
+    <span aria-hidden="true" style={{ display: 'inline-block', whiteSpace: 'nowrap', ...style }}>
       {text.split('').map((char, index) => (
         <motion.span
           key={index}
@@ -58,6 +58,8 @@ export default function Hero() {
         zIndex: 2,
       }}
     >
+      <h1 className="visually-hidden">Hashil Patel, AI and Machine Learning student</h1>
+
       {/* Pill Badge */}
       <motion.div
         initial={{ opacity: 0.001, y: 12 }}

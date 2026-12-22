@@ -2,6 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { scrollBehavior } from '../utils/motion';
 
+const navItems = [
+  { name: 'Projects', id: 'work' },
+  { name: 'Journey', id: 'process' },
+  { name: 'Certificates', page: 'certificates' },
+  { name: 'About', id: 'about-1' },
+  { name: 'Contact', id: 'cta' },
+];
+
 export default function Header({ onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -19,6 +27,15 @@ export default function Header({ onNavigate }) {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: scrollBehavior() });
+    }
+  };
+
+  const goTo = (item) => {
+    if (item.page) {
+      setMenuOpen(false);
+      onNavigate?.(item.page);
+    } else {
+      scrollToSection(item.id);
     }
   };
 
@@ -79,11 +96,21 @@ export default function Header({ onNavigate }) {
         Hashil
       </button>
 
-      {/* Hamburger / Close Button */}
-      <div style={{ position: 'relative', pointerEvents: 'auto' }}>
+      {/* Inline links on wide screens */}
+      <nav className="header-links" aria-label="Main">
+        {navItems.map((item) => (
+          <button key={item.name} type="button" onClick={() => goTo(item)}>
+            {item.name}
+          </button>
+        ))}
+      </nav>
+
+      {/* Hamburger / Close Button on small screens */}
+      <div className="header-menu" style={{ position: 'relative', pointerEvents: 'auto' }}>
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Close Menu' : 'Open Menu'}
+          aria-expanded={menuOpen}
           style={{
             width: '48px',
             height: '48px',
@@ -182,24 +209,10 @@ export default function Header({ onNavigate }) {
               }}
             >
               <nav style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                {[
-                  { name: 'Process', id: 'process' },
-                  { name: 'Work', id: 'work' },
-                  { name: 'Certificates', isPage: true, page: 'certificates' },
-                  { name: 'About', id: 'about-1' },
-                  { name: 'Contact', id: 'cta' },
-                ].map((item) => (
+                {navItems.map((item) => (
                   <button
                     key={item.name}
-                    onClick={() => {
-                      setMenuOpen(false);
-                      if (item.isPage) {
-                        if (onNavigate) onNavigate(item.page);
-                      } else {
-                        if (onNavigate) onNavigate('home');
-                        setTimeout(() => scrollToSection(item.id), 50);
-                      }
-                    }}
+                    onClick={() => goTo(item)}
                     style={{
                       background: 'none',
                       border: 'none',

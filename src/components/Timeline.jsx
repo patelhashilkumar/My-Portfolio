@@ -7,9 +7,9 @@ const timelineItems = [
     period: '2025',
   },
   {
-    role: 'Cipher Schools Certification',
+    role: 'CipherSchools DSA Training',
     location: 'Remote',
-    period: '2024 → 2025',
+    period: '2024',
   },
   {
     role: 'College',

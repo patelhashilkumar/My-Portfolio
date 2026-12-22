@@ -61,7 +61,7 @@ export default function About() {
             }}
           >
             <img
-              src="/assets/7i7TI6lOHbKlp4MTZFAXmmw28NU.jpg"
+              src="/assets/portrait.webp"
               alt="Patel Hashil Kumar"
               style={{
                 width: '100%',
@@ -177,7 +177,7 @@ export default function About() {
               }}
             >
               {
-                'Hashil is a tech-driven student passionate about AI, operating systems, and system-level problem solving. He builds practical solutions like Project MindWell and explores advanced ideas through his research in swarm intelligence. Based in India, he blends creativity with engineering — and spends his time experimenting with code, learning new tools, and designing smarter systems.'
+                'I’m a student passionate about AI, operating systems, and system-level problem solving. I build practical projects like MindWell, and I’m exploring swarm intelligence through my research. I’m based in India, and I spend my time experimenting with code, learning new tools, and designing smarter systems.'
               }
             </p>
           </div>

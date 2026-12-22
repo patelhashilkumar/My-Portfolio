@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { prefersReducedMotion } from '../utils/motion';
 
 const images = [
   '/assets/0Y1cjcOdQp68PBw6G3HHfHz6TYo.jpg',
@@ -12,7 +13,7 @@ export default function HeroSlideshow() {
 
   // Smooth auto-advancing slideshow that pauses when hovered
   useEffect(() => {
-    if (isHovered) return;
+    if (isHovered || prefersReducedMotion()) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length);
     }, 3000);

@@ -2,6 +2,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import HeroSlideshow from './HeroSlideshow';
 import HeroTicker from './HeroTicker';
+import { RESUME_URL } from '../data/profile';
+import { scrollBehavior } from '../utils/motion';
+
+function scrollToWork() {
+  document.getElementById('work')?.scrollIntoView({ behavior: scrollBehavior() });
+}
 
 const letterVariants = {
   initial: { opacity: 0.001, filter: 'blur(6px)', y: 8 },
@@ -152,7 +158,7 @@ export default function Hero() {
           whiteSpace: 'pre-line',
         }}
       >
-        {"I’m pursuing B.Tech in Artificial\nIntelligence and Machine Learning"}
+        {"B.Tech student in AI & Machine Learning at\nLovely Professional University, looking for internships"}
       </motion.p>
 
       {/* CTA Button */}
@@ -160,33 +166,23 @@ export default function Hero() {
         initial={{ opacity: 0.001, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 1, ease: [0.44, 0, 0.56, 1] }}
-        style={{ marginTop: '36px' }}
+        className="hero-actions"
       >
+        <button type="button" className="btn-primary-pill" onClick={scrollToWork}>
+          View projects
+        </button>
+        {RESUME_URL && (
+          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary-pill">
+            Résumé
+          </a>
+        )}
         <a
           href="https://github.com/patelhashilkumar"
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-primary-pill"
-          style={{
-            fontSize: '15px',
-            padding: '14px 28px',
-            boxShadow: '0 8px 30px rgba(0, 0, 0, 0.2), 0 0 30px rgba(255, 255, 255, 0.3)',
-          }}
+          className="btn-secondary-pill"
         >
-          <span>View github</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
+          GitHub
         </a>
       </motion.div>
     </section>

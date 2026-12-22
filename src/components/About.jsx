@@ -16,7 +16,7 @@ export default function About() {
     >
       {/* Tag */}
       <div style={{ marginBottom: '24px' }}>
-        <div className="section-tag">Our Projects</div>
+        <div className="section-tag">Who I am</div>
       </div>
 
       {/* Heading */}
@@ -32,8 +32,8 @@ export default function About() {
           marginBottom: '72px',
         }}
       >
-        <span>Pushing boundaries </span>
-        <span style={{ color: 'rgba(0, 0, 0, 0.35)' }}>since 2023</span>
+        <span>About </span>
+        <span style={{ color: 'rgba(0, 0, 0, 0.35)' }}>me</span>
       </h2>
 
       {/* Main 2-Column Content */}

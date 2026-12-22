@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
+import { MotionConfig } from 'framer-motion';
+import { prefersReducedMotion } from './utils/motion';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
 import AmbientBg from './components/AmbientBg';
@@ -84,6 +86,8 @@ export default function App() {
 
   // Initialize Lenis Smooth Scrolling (matches Framer's Lenis integration)
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -107,9 +111,10 @@ export default function App() {
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div style={{ position: 'relative', width: '100%', minHeight: '100vh', overflow: 'hidden' }}>
       {/* Black Shutter Preloader */}
-      <Preloader />
+      {!prefersReducedMotion() && <Preloader />}
 
       {/* Background Lighting & Noise */}
       <AmbientBg />
@@ -137,5 +142,6 @@ export default function App() {
         </>
       )}
     </div>
+    </MotionConfig>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import GradientBlinds from './GradientBlinds';
+import { prefersReducedMotion } from '../utils/motion';
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
@@ -41,7 +42,7 @@ export default function Footer() {
           zIndex: 0,
         }}
       >
-        <GradientBlinds
+        {!prefersReducedMotion() && <GradientBlinds
           gradientColors={['#FF9FFC', '#5227FF']}
           angle={122}
           noise={0.06}
@@ -54,7 +55,7 @@ export default function Footer() {
           distortAmount={27}
           shineDirection="left"
           mixBlendMode="lighten"
-        />
+        />}
         {/* Subtle dark tint for optimal readability */}
         <div
           style={{

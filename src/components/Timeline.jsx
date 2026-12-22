@@ -7,12 +7,12 @@ const timelineItems = [
     period: '2025',
   },
   {
-    role: 'Cipher schools Certification',
+    role: 'Cipher Schools Certification',
     location: 'Remote',
     period: '2024 → 2025',
   },
   {
-    role: 'Collage',
+    role: 'College',
     location: 'Punjab',
     period: '2023 → current',
   },

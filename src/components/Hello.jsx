@@ -29,7 +29,7 @@ const skills = [
     rotate: 3,
   },
   {
-    name: 'Model Traning',
+    name: 'Model Training',
     icon: '/assets/j0Foj1HArhYXVpyXDYVIoW70FY.png',
     position: { top: '45%', right: '1%' },
     rotate: -4,

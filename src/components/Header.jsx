@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { scrollBehavior } from '../utils/motion';
 
 export default function Header({ onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -17,7 +18,7 @@ export default function Header({ onNavigate }) {
     setMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: scrollBehavior() });
     }
   };
 
@@ -26,7 +27,7 @@ export default function Header({ onNavigate }) {
     if (onNavigate) {
       onNavigate('home');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   };
 
   return (

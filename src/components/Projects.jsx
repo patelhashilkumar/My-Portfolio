@@ -6,49 +6,55 @@ const projects = [
     number: '01',
     title: 'Drone Sim',
     description: 'Autonomous flight simulation finding optimal Energy, Time, and Distance.',
+    built: 'A 3D route planner for several drones, using RRT* search and B-spline smoothing, with a live Three.js dashboard and k-means and DBSCAN clustering of flight paths.',
+    stack: ['Python', 'FastAPI', 'scikit-learn', 'Three.js', 'WebSockets'],
     link: 'https://github.com/patelhashilkumar/drone-sim',
     live: 'https://drone-sim-901y.onrender.com/',
     borderColor: 'rgb(1, 0, 38)',
     pocketColor: 'rgb(4, 0, 74)',
     textColor: '#ffffff',
-    bgImage: 'https://framerusercontent.com/images/TwnkNQFLEWNpmIu3nEzVRCas.jpg?width=1632&height=2020',
-    graphicImage: 'https://framerusercontent.com/images/IEOBUuCEauHSXD3htblRUSpMTA.png?width=489&height=409',
+    bgImage: '/assets/projects/drone-sim-bg.webp',
+    graphicImage: '/assets/projects/arrow-art.webp',
   },
   {
     number: '02',
     title: 'Flo Studios',
     description: 'Creative studio platform crafting interactive modern web experiences.',
+    built: 'A studio marketing site with a 3D scene, enquiry and job application forms, and pages pre-rendered for search engines.',
+    stack: ['React', 'Three.js', 'GSAP', 'Supabase', 'Vercel'],
     link: 'https://github.com/patelhashilkumar/flo-studios',
     live: 'https://webisste.vercel.app',
     borderColor: 'rgb(193, 207, 222)',
     pocketColor: 'rgb(228, 231, 237)',
     textColor: 'rgb(18, 18, 18)',
-    bgImage: 'https://framerusercontent.com/images/P6uKOhwaryAj0oyu6cfF4jOg5wI.jpg?width=1632&height=2020',
-    graphicImage: 'https://framerusercontent.com/images/gJjCI4eGnogbGVLXSSbvyN1E.png?width=986&height=986',
+    bgImage: '/assets/projects/flo-studios-bg.webp',
+    graphicImage: '/assets/projects/flo-studios-art.webp',
   },
   {
     number: '03',
     title: 'MindWell',
     description: 'AI-driven mental wellness companion designed for cognitive mindful care.',
-    link: 'https://studio--studio-639994847-66f7a.us-central1.hosted.app/login',
+    link: null,
     live: 'https://studio--studio-639994847-66f7a.us-central1.hosted.app/login',
     borderColor: 'rgb(2, 4, 5)',
     pocketColor: 'rgb(16, 27, 33)',
     textColor: '#ffffff',
-    bgImage: 'https://framerusercontent.com/images/1SHK7I3Fjkd0j1mUG6Xn4FBHCCc.jpg?width=1632&height=2020',
-    graphicImage: 'https://framerusercontent.com/images/fccWkurPA6PVKME92PhC1om4LF4.png?width=715&height=734',
+    bgImage: '/assets/projects/mindwell-bg.webp',
+    graphicImage: '/assets/projects/mindwell-art.webp',
   },
   {
     number: '04',
     title: 'SignLanguage',
-    description: 'Computer vision neural system for real-time sign & gesture translation.',
+    description: 'Webcam app that turns sign language gestures into text.',
+    built: 'A Flask web app that tracks hands with MediaPipe, then sends the frame to Gemini to interpret the sign.',
+    stack: ['Python', 'Flask', 'OpenCV', 'MediaPipe', 'Gemini'],
     link: 'https://github.com/patelhashilkumar/SignLanguage',
     live: null,
     borderColor: 'rgb(18, 12, 32)',
     pocketColor: 'rgb(28, 20, 48)',
     textColor: '#ffffff',
-    bgImage: 'https://framerusercontent.com/images/SqHYZ17IogFcBVDNWujdLhEYp6M.jpg?width=1632&height=2020',
-    graphicImage: 'https://framerusercontent.com/images/IEOBUuCEauHSXD3htblRUSpMTA.png?width=489&height=409',
+    bgImage: '/assets/projects/sign-language-bg.webp',
+    graphicImage: '/assets/projects/arrow-art.webp',
   },
 ];
 
@@ -91,7 +97,7 @@ export default function Projects() {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-          gap: 'clamp(20px, 2.5vw, 32px)',
+          gap: '56px clamp(20px, 2.5vw, 32px)',
           justifyContent: 'center',
           alignItems: 'stretch',
         }}
@@ -102,6 +108,8 @@ export default function Projects() {
             number={proj.number}
             title={proj.title}
             description={proj.description}
+            built={proj.built}
+            stack={proj.stack}
             link={proj.link}
             live={proj.live}
             borderColor={proj.borderColor}

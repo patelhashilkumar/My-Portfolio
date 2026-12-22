@@ -5,8 +5,6 @@ export default function ProjectCard({
   number,
   title,
   description,
-  built,
-  stack,
   link,
   live,
   borderColor,
@@ -20,7 +18,6 @@ export default function ProjectCard({
   const primaryLink = live || link;
 
   return (
-    <article className="project">
     <motion.a
       href={primaryLink}
       target="_blank"
@@ -87,7 +84,7 @@ export default function ProjectCard({
           position: 'absolute',
           left: '50%',
           top: '110px',
-          x: '-50%',
+          transform: 'translateX(-50%)',
           width: '230px',
           height: '230px',
           display: 'flex',
@@ -253,29 +250,5 @@ export default function ProjectCard({
         </p>
       </div>
     </motion.a>
-
-      <div className="project-details">
-        {built && <p>{built}</p>}
-        {stack && (
-          <ul aria-label={`Tools used in ${title}`}>
-            {stack.map((tool) => (
-              <li key={tool}>{tool}</li>
-            ))}
-          </ul>
-        )}
-        <div className="project-links">
-          {live && (
-            <a href={live} target="_blank" rel="noopener noreferrer" aria-label={`${title} live site`}>
-              Live site
-            </a>
-          )}
-          {link && (
-            <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`${title} source code`}>
-              Source code
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
   );
 }

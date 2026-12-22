@@ -7,39 +7,45 @@ const defaultMilestones = [
     label: 'First spark',
     title: 'Class 12th\nArmy Public School',
     description: 'Completed higher secondary education at Army Public School, Ahmedabad Cantt — discovering a passion for computing, mathematics, and problem solving.',
-    image: '/assets/army-public-school.webp',
+    image: '/assets/7AyxBJhk3DiziD9hYny2RKdaPTg.png',
+    linkLabel: 'Explore chapter',
+    link: '#about-1',
   },
   {
     year: '2023',
     label: 'A new direction',
     title: 'B.Tech in AI & ML\nLovely Professional University',
     description: 'Commenced B.Tech in Artificial Intelligence & Machine Learning, diving deep into core algorithms, data science, and system design.',
-    image: '/assets/lpu-campus.webp',
+    image: '/assets/7zaG4szpQ6aiue4doL5y9D9M.webp',
+    linkLabel: 'Explore chapter',
+    link: '#about-1',
   },
   {
     year: '2024',
     label: 'The turning point',
-    title: 'Data Structures & Algorithms\nCipherSchools',
-    description: 'Completed four months of C++ training, from August to November 2024, covering trees, graphs, dynamic programming, and algorithm complexity.',
-    image: '/assets/cert-cipherschools-dsa.webp',
-    linkLabel: 'See certificates',
-    link: '#certificates',
+    title: 'Cipher Schools\nCertification',
+    description: 'Completed advanced AI & Machine Learning certification through Cipher Schools, mastering practical deep learning, neural networks, and model training pipelines.',
+    image: '/assets/FteQc3hpAd4m4LlGeNLB7k6Wo9k.png',
+    linkLabel: 'Explore chapter',
+    link: '#about-1',
   },
   {
     year: '2025',
     label: 'Beyond borders',
     title: 'Summer Training\nPunjab',
     description: 'Hands-on summer training in Punjab, applying machine learning concepts to real-world datasets and engineering intelligent software solutions.',
-    image: '/assets/lpu-campus.webp',
+    image: '/assets/7zaG4szpQ6aiue4doL5y9D9M.webp',
+    linkLabel: 'Explore chapter',
+    link: '#about-1',
   },
   {
     year: '2026',
     label: 'What comes next',
     title: 'Building the Future\nAI Developer',
     description: 'Actively building AI-driven systems, experimenting with swarm intelligence, and crafting practical intelligent products that create real-world impact.',
-    image: '/assets/drone-sim-dashboard.webp',
-    linkLabel: 'See projects',
-    link: '#work',
+    image: '/assets/FteQc3hpAd4m4LlGeNLB7k6Wo9k.png',
+    linkLabel: 'Explore chapter',
+    link: '#about-1',
   },
 ];
 
@@ -60,7 +66,7 @@ const spring = {
 };
 
 export default function Journey() {
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(1); // Default to 2020 like screenshot
   const [containerWidth, setContainerWidth] = useState(1120);
   const containerRef = useRef(null);
 
@@ -205,8 +211,8 @@ export default function Journey() {
           {item.description}
         </p>
 
-        {item.link && <a
-          href={item.link}
+        <a
+          href={item.link || '#'}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -223,7 +229,7 @@ export default function Journey() {
             cursor: 'pointer',
           }}
         >
-          {item.linkLabel}
+          {item.linkLabel || 'Explore chapter'}
           <span style={{ display: 'inline-flex', transform: 'rotate(-35deg)' }}>
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
               <path
@@ -235,7 +241,7 @@ export default function Journey() {
               />
             </svg>
           </span>
-        </a>}
+        </a>
       </div>
     </div>
   );
@@ -367,7 +373,6 @@ export default function Journey() {
               {Array.from({ length: echoes }, (_, t) => (
                 <motion.path
                   key={t}
-                  initial={false}
                   animate={{ d: Ze(t + 1) }}
                   transition={spring}
                   fill="none"
@@ -379,7 +384,6 @@ export default function Journey() {
 
               {/* Main Accent Contour Line */}
               <motion.path
-                initial={false}
                 animate={{ d: Ze(0) }}
                 transition={spring}
                 fill="none"
@@ -389,7 +393,6 @@ export default function Journey() {
 
               {/* Vertical Stem connecting card bottom to apex */}
               <motion.path
-                initial={false}
                 animate={{ d: `M ${H} 0 V 28` }}
                 transition={spring}
                 stroke={palette.accent}
@@ -399,7 +402,6 @@ export default function Journey() {
 
               {/* Apex Outer Ring */}
               <motion.circle
-                initial={false}
                 animate={{ cx: H, cy: 28 }}
                 transition={spring}
                 r="13"
@@ -410,7 +412,6 @@ export default function Journey() {
 
               {/* Apex Inner Dot */}
               <motion.circle
-                initial={false}
                 animate={{ cx: H, cy: 28 }}
                 transition={spring}
                 r="5"

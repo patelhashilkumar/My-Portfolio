@@ -11,7 +11,7 @@ export const certificatesData = [
     category: 'Hackathons & Summits',
     credentialId: 'GDHS-CYBORG-2025',
     verifyUrl: 'https://healthsummit.global',
-    image: '/assets/cert-health-hackathon.webp',
+    image: '/assets/yI7NjKmfTDmGHCnTc6SjOpff7AI.png',
     description:
       'Awarded to Patel Hashil Kumar as a proud member of team Cyborg Syndicate for participating in the prestigious Hackathon at the Global Digital Health Summit, Expo & Innovation Awards 2025, held at the Jio World Convention Centre, Mumbai.',
     highlights: [
@@ -29,7 +29,7 @@ export const certificatesData = [
     category: 'AI & Machine Learning',
     credentialId: 'Infosys Springboard Verified',
     verifyUrl: 'https://verify.onwingspan.com',
-    image: '/assets/cert-infosys-genai.webp',
+    image: '/assets/5vrqg9RxW6VYmIvBEHlR5huyasc.png',
     description:
       'Awarded by Infosys Limited for successfully completing advanced training in building generative AI applications, prompt engineering workflows, and no-code LLM solution architecture.',
     highlights: [
@@ -47,7 +47,7 @@ export const certificatesData = [
     category: 'Hackathons & Summits',
     credentialId: 'CPD Provider #50526 (2024–2026)',
     verifyUrl: 'https://www.cpdstandards.com',
-    image: '/assets/cert-cpd-health-summit.webp',
+    image: '/assets/LZq1jTOFzWZGDceorOTyQLCd2Gs.png',
     description:
       'Official Certificate of Participation accredited with 24 CPD (Continuing Professional Development) hours from The CPD Standards Office, UK. Signed by global healthcare leaders from Harvard Medical School, Google, McKinsey, and the Global Digital Health Summit.',
     highlights: [
@@ -65,7 +65,7 @@ export const certificatesData = [
     category: 'Software Engineering',
     credentialId: 'GM7RMWYMNDMC',
     verifyUrl: 'https://coursera.org/verify/GM7RMWYMNDMC',
-    image: '/assets/cert-coursera-software.webp',
+    image: '/assets/oJp4oCU47XFy31ZiMnQdcVaYHlA.png',
     description:
       'Authorized by the University of Minnesota College of Science and Engineering. Deep dive into Agile, Scrum, Lean, Waterfall, extreme programming, and modern software engineering processes.',
     highlights: [
@@ -83,7 +83,7 @@ export const certificatesData = [
     category: 'Software Engineering',
     credentialId: 'CS2024-10207',
     verifyUrl: 'https://www.cipherschools.com',
-    image: '/assets/cert-cipherschools-dsa.webp',
+    image: '/assets/uE56ov84y6WPRZ9iuHLhUzGdGgM.png',
     description:
       'Comprehensive 4-month intensive training program covering Data Structures & Algorithms using modern C++, analyzing algorithmic complexity, dynamic programming, tree traversals, and graphs.',
     highlights: [
@@ -101,7 +101,7 @@ export const certificatesData = [
     category: 'AI & Machine Learning',
     credentialId: 'UC-124b9199-3915-4aea-873a-82eb5c92aee3',
     verifyUrl: 'https://ude.my/UC-124b9199-3915-4aea-873a-82eb5c92aee3',
-    image: '/assets/cert-udemy-genai.webp',
+    image: '/assets/NEubdHv14Rw0EuCZiPRgvVUihI.png',
     description:
       'Completed an intensive 14-hour deep curriculum covering generative AI systems, advanced prompt engineering, custom autonomous tools, and multimodal LLM integration.',
     highlights: [
@@ -118,9 +118,6 @@ const categories = [
   'Hackathons & Summits',
   'Software Engineering',
 ];
-
-// Some links open the certificate or a checker; the rest only reach the issuer's site.
-const verifyLabel = (url) => (/verify|ude\.my/.test(url) ? 'Verify' : 'Issuer site');
 
 export default function CertificatesPage({ onBack }) {
   const [selectedCategory, setSelectedCategory] = useState('All Certificates');
@@ -187,8 +184,7 @@ export default function CertificatesPage({ onBack }) {
             color: '#ffffff',
             border: 'none',
             borderRadius: '24px',
-            padding: '10px 18px',
-            whiteSpace: 'nowrap',
+            padding: '10px 22px',
             fontFamily: 'var(--font-sans)',
             fontSize: '14px',
             fontWeight: 600,
@@ -208,7 +204,7 @@ export default function CertificatesPage({ onBack }) {
           <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor">
             <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z" />
           </svg>
-          Back
+          Back to Portfolio
         </button>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -236,8 +232,7 @@ export default function CertificatesPage({ onBack }) {
               color: '#000000',
               border: '1px solid rgba(0, 0, 0, 0.12)',
               borderRadius: '24px',
-              padding: '10px 16px',
-              whiteSpace: 'nowrap',
+              padding: '10px 18px',
               fontFamily: 'var(--font-sans)',
               fontSize: '13px',
               fontWeight: 600,
@@ -257,7 +252,7 @@ export default function CertificatesPage({ onBack }) {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="#0A66C2">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.738-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
             </svg>
-            LinkedIn
+            LinkedIn Profile
           </a>
         </div>
       </motion.nav>
@@ -304,7 +299,7 @@ export default function CertificatesPage({ onBack }) {
                 boxShadow: '0 0 8px rgba(34, 197, 94, 0.6)',
               }}
             />
-            Courses, training & hackathons
+            Verified Accreditations & Credentials
           </div>
 
           <h1
@@ -331,7 +326,8 @@ export default function CertificatesPage({ onBack }) {
               lineHeight: 1.6,
             }}
           >
-            Courses, training, and hackathons completed by <strong style={{ color: '#000000' }}>Patel Hashil Kumar</strong>.
+            A verified collection of professional engineering certifications, hackathon honors, and
+            technical accreditations earned by <strong style={{ color: '#000000' }}>Patel Hashil Kumar</strong>.
           </p>
 
           {/* Quick Metrics Bar */}
@@ -340,15 +336,15 @@ export default function CertificatesPage({ onBack }) {
               display: 'inline-flex',
               flexWrap: 'wrap',
               justifyContent: 'center',
-              gap: 'clamp(2px, 2vw, 28px)',
-              padding: '16px clamp(8px, 3vw, 28px)',
+              gap: ' clamp(12px, 2vw, 28px)',
+              padding: '16px 28px',
               backgroundColor: '#ffffff',
               borderRadius: '24px',
               boxShadow: '0 10px 30px rgba(0, 0, 0, 0.04)',
               border: '1px solid rgba(0, 0, 0, 0.06)',
             }}
           >
-            <div style={{ textAlign: 'center', padding: '0 clamp(6px, 2vw, 12px)' }}>
+            <div style={{ textAlign: 'center', padding: '0 12px' }}>
               <div style={{ fontSize: '24px', fontWeight: 700, color: '#111111' }}>6</div>
               <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.5)', fontWeight: 500 }}>
                 Certificates
@@ -361,7 +357,7 @@ export default function CertificatesPage({ onBack }) {
                 margin: '4px 0',
               }}
             />
-            <div style={{ textAlign: 'center', padding: '0 clamp(6px, 2vw, 12px)' }}>
+            <div style={{ textAlign: 'center', padding: '0 12px' }}>
               <div style={{ fontSize: '24px', fontWeight: 700, color: '#111111' }}>24</div>
               <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.5)', fontWeight: 500 }}>
                 CPD Hours (UK)
@@ -374,10 +370,10 @@ export default function CertificatesPage({ onBack }) {
                 margin: '4px 0',
               }}
             />
-            <div style={{ textAlign: 'center', padding: '0 clamp(6px, 2vw, 12px)' }}>
-              <div style={{ fontSize: '24px', fontWeight: 700, color: '#111111' }}>3</div>
+            <div style={{ textAlign: 'center', padding: '0 12px' }}>
+              <div style={{ fontSize: '24px', fontWeight: 700, color: '#111111' }}>100%</div>
               <div style={{ fontSize: '12px', color: 'rgba(0,0,0,0.5)', fontWeight: 500 }}>
-                Verify online
+                Verifiable
               </div>
             </div>
           </div>
@@ -714,7 +710,7 @@ export default function CertificatesPage({ onBack }) {
                             e.currentTarget.style.color = '#ffffff';
                           }}
                         >
-                          {verifyLabel(cert.verifyUrl)}
+                          Verify
                           <svg width="12" height="12" viewBox="0 0 256 256" fill="currentColor">
                             <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" />
                           </svg>
@@ -924,7 +920,7 @@ export default function CertificatesPage({ onBack }) {
                         textDecoration: 'none',
                       }}
                     >
-                      {verifyLabel(activeCert.verifyUrl)}
+                      Verify
                       <svg width="12" height="12" viewBox="0 0 256 256" fill="currentColor">
                         <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" />
                       </svg>

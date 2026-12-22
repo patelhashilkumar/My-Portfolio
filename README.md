@@ -21,7 +21,7 @@ A modern, high-performance personal portfolio built with React 19, Vite, Framer 
 - **Animations**: Framer Motion
 - **Smooth Scroll**: Lenis
 - **Graphics & 3D**: Three.js / @react-three/fiber / OGL
-- **Typography**: Satoshi (self-hosted in `public/fonts`)
+- **Typography**: Satoshi (`@fontshare`)
 
 ## 💻 Local Development
 

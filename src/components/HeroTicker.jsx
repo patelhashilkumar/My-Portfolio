@@ -1,12 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const tools = ['Python', 'React', 'FastAPI', 'Three.js', 'OpenCV'];
+const logos = [
+  '/assets/Logo-2.svg',
+  '/assets/Logo-3.svg',
+  '/assets/Logo-1.svg',
+  '/assets/Logo.svg',
+];
 
 export default function HeroTicker() {
   return (
     <motion.div
-      aria-hidden="true"
       initial={{ opacity: 0.001, rotate: 6, x: 12, y: -18 }}
       animate={{ opacity: 1, rotate: 2, x: 0, y: 0 }}
       transition={{ duration: 1, ease: [0.44, 0, 0.56, 1] }}
@@ -31,22 +35,23 @@ export default function HeroTicker() {
         style={{
           display: 'flex',
           alignItems: 'center',
+          gap: '24px',
           width: 'max-content',
+          paddingLeft: '12px',
         }}
       >
-        {[...tools, ...tools].map((tool, i) => (
-          <span
+        {[...logos, ...logos, ...logos, ...logos].map((logo, i) => (
+          <img
             key={i}
+            src={logo}
+            alt="Logo"
             style={{
+              height: 'clamp(20px, 2.5vw, 32px)',
+              width: 'auto',
               flexShrink: 0,
-              paddingRight: '24px',
-              fontSize: 'clamp(15px, 1.8vw, 24px)',
-              letterSpacing: 0,
-              color: '#ffffff',
+              opacity: 0.9,
             }}
-          >
-            {tool}
-          </span>
+          />
         ))}
       </motion.div>
     </motion.div>

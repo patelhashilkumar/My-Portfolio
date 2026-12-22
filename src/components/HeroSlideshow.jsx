@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { prefersReducedMotion } from '../utils/motion';
 
 const images = [
-  { src: '/assets/drone-sim-dashboard.webp', alt: 'Drone Sim 3D route planner' },
-  { src: '/assets/mood-tracker.webp', alt: 'Mood tracker screen on a laptop' },
+  '/assets/0Y1cjcOdQp68PBw6G3HHfHz6TYo.jpg',
+  '/assets/jSslhcqo8HKNjUvPEceq7bhbY.jpg',
 ];
 
 export default function HeroSlideshow() {
@@ -13,7 +12,7 @@ export default function HeroSlideshow() {
 
   // Smooth auto-advancing slideshow that pauses when hovered
   useEffect(() => {
-    if (isHovered || prefersReducedMotion()) return;
+    if (isHovered) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length);
     }, 3000);
@@ -35,8 +34,8 @@ export default function HeroSlideshow() {
       whileHover={{ scale: 1.06, rotate: 0 }}
       whileTap={{ scale: 0.94 }}
       transition={{ duration: 0.8, ease: [0.44, 0, 0.56, 1] }}
-      aria-label="Show next project picture"
-      title="Show next picture"
+      aria-label="Cycle showcased project preview"
+      title="Click to switch snapshot"
       style={{
         display: 'inline-flex',
         verticalAlign: 'middle',
@@ -51,14 +50,15 @@ export default function HeroSlideshow() {
         backgroundColor: '#000000',
         cursor: 'pointer',
         padding: 0,
+        outline: 'none',
         userSelect: 'none',
       }}
     >
       <AnimatePresence initial={false} mode="wait">
         <motion.img
           key={index}
-          src={images[index].src}
-          alt={images[index].alt}
+          src={images[index]}
+          alt="Featured snapshot"
           initial={{ y: '100%', opacity: 0.7 }}
           animate={{ y: '0%', opacity: 1 }}
           exit={{ y: '-100%', opacity: 0.7 }}

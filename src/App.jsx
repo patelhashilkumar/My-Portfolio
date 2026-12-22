@@ -1,7 +1,5 @@
-import React, { lazy, Suspense, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
-import { MotionConfig } from 'framer-motion';
-import { prefersReducedMotion } from './utils/motion';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
 import AmbientBg from './components/AmbientBg';
@@ -13,21 +11,7 @@ import Quotes from './components/Quotes';
 import Projects from './components/Projects';
 import About from './components/About';
 import Footer from './components/Footer';
-
-const CertificatesPage = lazy(() => import('./components/CertificatesPage'));
-
-// The intro animation plays once per browser session.
-function shouldShowPreloader() {
-  if (prefersReducedMotion()) return false;
-  try {
-    if (sessionStorage.getItem('introSeen')) return false;
-    sessionStorage.setItem('introSeen', '1');
-  } catch {
-    // Storage can be blocked; show the intro.
-  }
-  return true;
-}
-const showPreloader = shouldShowPreloader();
+import CertificatesPage from './components/CertificatesPage';
 
 export default function App() {
   // Page routing state ('home' | 'certificates')
@@ -68,7 +52,7 @@ export default function App() {
     if (currentPage === 'certificates') {
       document.title = 'Certificates & Honors — Hashil Patel';
     } else {
-      document.title = 'Hashil Patel — AI & Machine Learning Student';
+      document.title = 'Hashil Patel — Creative Developer & AI Engineer';
     }
   }, [currentPage]);
 
@@ -100,8 +84,6 @@ export default function App() {
 
   // Initialize Lenis Smooth Scrolling (matches Framer's Lenis integration)
   useEffect(() => {
-    if (prefersReducedMotion()) return;
-
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -125,18 +107,15 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
     <div style={{ position: 'relative', width: '100%', minHeight: '100vh', overflow: 'hidden' }}>
       {/* Black Shutter Preloader */}
-      {showPreloader && <Preloader />}
+      <Preloader />
 
       {/* Background Lighting & Noise */}
       <AmbientBg />
 
       {currentPage === 'certificates' ? (
-        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
-          <CertificatesPage onBack={() => navigateTo('home')} />
-        </Suspense>
+        <CertificatesPage onBack={() => navigateTo('home')} />
       ) : (
         <>
           {/* Floating Header & Navigation */}
@@ -145,11 +124,11 @@ export default function App() {
           {/* Main Page Flow */}
           <main style={{ position: 'relative', zIndex: 2 }}>
             <Hero />
-            <Projects />
+            <RecentWork onNavigate={navigateTo} />
             <Hello />
             <Journey />
-            <RecentWork onNavigate={navigateTo} />
             <Quotes />
+            <Projects />
             <About />
           </main>
 
@@ -158,6 +137,5 @@ export default function App() {
         </>
       )}
     </div>
-    </MotionConfig>
   );
 }

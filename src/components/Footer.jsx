@@ -1,7 +1,5 @@
-import React, { lazy, Suspense, useState } from 'react';
-import { prefersReducedMotion } from '../utils/motion';
-
-const GradientBlinds = lazy(() => import('./GradientBlinds'));
+import React, { useState } from 'react';
+import GradientBlinds from './GradientBlinds';
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
@@ -43,7 +41,7 @@ export default function Footer() {
           zIndex: 0,
         }}
       >
-        {!prefersReducedMotion() && <Suspense fallback={null}><GradientBlinds
+        <GradientBlinds
           gradientColors={['#FF9FFC', '#5227FF']}
           angle={122}
           noise={0.06}
@@ -56,7 +54,7 @@ export default function Footer() {
           distortAmount={27}
           shineDirection="left"
           mixBlendMode="lighten"
-        /></Suspense>}
+        />
         {/* Subtle dark tint for optimal readability */}
         <div
           style={{

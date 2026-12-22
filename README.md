@@ -1,41 +1,59 @@
-# Hashil Patel — Portfolio
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Hashil Patel · Portfolio" width="100%">
+</p>
 
-A modern, high-performance personal portfolio built with React 19, Vite, Framer Motion, Lenis Smooth Scrolling, and OGL.
+<p align="center">
+  <img alt="React: 19" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white">
+  <img alt="build: Vite" src="https://img.shields.io/badge/build-Vite-646CFF?logo=vite&logoColor=white">
+  <img alt="motion: Framer Motion + Lenis" src="https://img.shields.io/badge/motion-Framer%20Motion%20%2B%20Lenis-0055FF?logo=framer&logoColor=white">
+  <img alt="graphics: Three.js + OGL" src="https://img.shields.io/badge/graphics-Three.js%20%2B%20OGL-000000?logo=threedotjs&logoColor=white">
+</p>
 
-## 🚀 Features
+<p align="center"><b>My personal portfolio website</b><br>
+<i>Projects, a timeline of my studies from 2022 to 2026, and my certificates.</i></p>
 
-- **Contour Timeline & Milestones**: Interactive cubic bezier trajectory tracking academic & engineering journey (2022–2026).
-- **Interactive Project Folder Cards**: Modern interactive folder pocket micro-interactions showcasing featured work:
-  - *Drone Sim* (Autonomous flight simulation finding optimal Energy, Time, and Distance)
-  - *Flo Studios* (Creative studio web experience platform)
-  - *MindWell* (AI-driven mental wellness companion)
-  - *SignLanguage* (Computer vision neural system for sign & gesture translation)
-- **Verified Credentials & Certificates Showcase**: Dedicated `/certificates` showcase with interactive fullscreen lightbox modal and verification links.
-- **Framer Shutter LoadScreen**: Staggered shutter preloader with sessionStorage persistence.
-- **Custom Modern Branding**: Vector SVG monogram favicon and responsive theme metadata.
-- **Smooth Lenis Scrolling**: Fluid inertial scroll physics with automatic reset to top on reload.
+<p align="center">
+  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
+  <a href="#-highlights"><b>✨ Highlights</b></a>
+</p>
 
-## 🛠️ Tech Stack
+---
 
-- **Framework**: React 19 + Vite
-- **Animations**: Framer Motion
-- **Smooth Scroll**: Lenis
-- **Graphics & 3D**: Three.js / @react-three/fiber / OGL
-- **Typography**: Satoshi (`@fontshare`)
+## ✨ Highlights
 
-## 💻 Local Development
+| Section | What is in it |
+|---|---|
+| **Timeline** | A curved path through my academic and engineering journey |
+| **Project folders** | Drone Sim, Flo Studios, MindWell and SignLanguage |
+| **Certificates** | A full-screen viewer with verification links |
+| **Preloader** | A shutter animation, shown once per session |
+| **Scrolling** | Smooth scrolling with Lenis |
+
+---
+
+## 💻 Quickstart
 
 ```bash
-# Install dependencies
+git clone https://github.com/patelhashilkumar/My-Portfolio.git
+cd My-Portfolio
 npm install
-
-# Start development server
 npm run dev
-
-# Build for production
-npm run build
 ```
 
-## 🌐 Deploy
+`npm run build` makes the production version. `netlify.toml` and `vercel.json` are included for hosting.
 
-Configured for one-click deployment on **Netlify** (`netlify.toml`, `_redirects`) and **Vercel** (`vercel.json`).
+---
+
+## 🗂️ Repository
+
+```text
+src/App.jsx        page layout and navigation
+src/components/    hero · projects · journey · certificates · footer
+public/            images and icons
+```
+
+---
+
+## 📬 Contact
+
+Find my other work on [my GitHub profile](https://github.com/patelhashilkumar).
